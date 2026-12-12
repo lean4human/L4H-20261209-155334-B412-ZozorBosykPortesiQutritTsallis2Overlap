@@ -24,6 +24,30 @@
           "value": "该猜想询问只依赖重叠的下界，是否对三维中的任意允许熵对都能取等。一对允许熵的反例即可否证这个全称猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower overlap endpoint is excluded. At unit overlap the angle interval consists of zero, the bound is zero by normalization, and the identity and a basis state attain it for every allowed entropy pair. Throughout the angle interval, the floor equals one and both inner-function arguments stay in the unit interval.",
+        "correspondence": {
+          "conclusion": "For each entropy pair and overlap in scope, the proposition asks for an exact-overlap measurement pair and a positive semidefinite trace-one state whose entropy sum equals the lower bound of Equation Twenty-Two.",
+          "correspondence": "Choose coordinates in the first measurement basis and let the second basis determine the unitary change of coordinates. The paper already supplies the lower bound, and the continuous entropy sum has a minimum on the compact exact-overlap unitary and density-matrix sets. Equality with the lower bound is equivalent to attainment.",
+          "definitions": "Equation One defines each entropy, Equations Nine through Twelve define the state and overlap minimizations, and Equations Nineteen and Twenty-Two define the angle function and bound.",
+          "hypotheses": "The target uses two independently admissible generalized entropies and real overlaps strictly above the reciprocal of the square root of two and at most one. The two measurements are nondegenerate projective measurements in dimension three and the same state is used for both.",
+          "reviewer": "site-review-sWqRh9KCLbvLjPKjsz71CjcavXW7M0ASROkTPQzxt3w",
+          "scope": "The target is the universal three-dimensional extension of Corollary Two. The order-two Tsallis choice and the overlap of three quarters describe the cited counterexample. The paper also asks for exact optimal bounds more generally.",
+          "source_statement": "The authors ask in Section Three just after Corollary Two whether its overlap-dependent optimality extends to dimension three. The final paragraph of Appendix B repeats the question."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the probabilities, entropy class and overlap bound itself. The prior disproof is a citation to the pinned Trureturing declaration. It supplies the negative answer through an admissible specialization of the target.",
+        "domains": "The target uses a finite type of cardinality three for each basis, complex matrices for the state and the unitary, and real numbers for probabilities, overlaps, angles, and entropy. Extending the inner function to the real line has no effect because its arguments are in the unit interval and the source imposes its regularity only there.",
+        "evidence": {
+          "audit_sha256": "b9f6d6ae97db70eafbd92b20474c40426ace50ea7e1275dba11228e91d33fb8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01fee550a46c66d82d3127a68773e7eede933d98617ed72bc078ee08f6f9ee07"
+        },
+        "nonvacuity": "Admissible entropy pairs include the order-two Tsallis pair. Exact-overlap unitary fibers are nonempty because the continuous maximum modulus on the path-connected three-dimensional unitary group takes values one and the reciprocal of the square root of three at the identity and a normalized Fourier matrix. A rank-one basis projector is an allowed state.",
+        "preparer": "site-publication-a4d8a75a7fd9bd3e200955c251b2a390514f522b",
+        "reviewer": "site-review-sWqRh9KCLbvLjPKjsz71CjcavXW7M0ASROkTPQzxt3w",
+        "source_sha256": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7",
+        "target_digest": "54b461f9813a4f417c19b212a3be0a7633e9b57d9a7a41f711dbb113fcd16123"
+      },
       "source": {
         "authors": [
           "S. Zozor",
@@ -36,7 +60,7 @@
         "revision": "a4d8a75a7fd9bd3e200955c251b2a390514f522b",
         "sha256": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54b461f9813a4f417c19b212a3be0a7633e9b57d9a7a41f711dbb113fcd16123"
     }
   }
