@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of admissible generalized entropies $H_A,H_B$ and every overlap $c$ with $1/\\sqrt{2}<c\\le 1$",
+      "id": "entropy-pair-and-overlap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (hA φA hB φB : ℝ → ℝ),\n    qutritAdmissibleEntropy hA φA → qutritAdmissibleEntropy hB φB →\n    ∀ c : ℝ, 1 / Real.sqrt 2 < c → c ≤ 1 →\n      ∃ T ∈ Matrix.unitaryGroup (Fin 3) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $X\\in\\{A,B\\}$, choose functions $\\phi_X:[0,1]\\to\\mathbb R$ and $h_X:\\mathbb R\\to\\mathbb R$. Both are continuous, $\\phi_X(0)=0$ and $h_X(\\phi_X(1))=0$. Either $\\phi_X$ is strictly concave and $h_X$ strictly increasing, or $\\phi_X$ is strictly convex and $h_X$ strictly decreasing.",
+      "id": "entropy-class",
+      "lean_fragment": "def qutritAdmissibleEntropy (h φ : ℝ → ℝ) : Prop :=\n  Continuous h ∧ ContinuousOn φ (Set.Icc 0 1) ∧ φ 0 = 0 ∧ h (φ 1) = 0 ∧\n    ((StrictConcaveOn ℝ (Set.Icc 0 1) φ ∧ StrictMono h) ∨\n      (StrictConvexOn ℝ (Set.Icc 0 1) φ ∧ StrictAnti h))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a three-outcome probability vector $r$, set $H_X(r)=h_X\\bigl(\\sum_{i=1}^3 \\phi_X(r_i)\\bigr)$.",
+      "id": "entropy-on-three-outcomes",
+      "lean_fragment": "def qutritEntropy (h φ : ℝ → ℝ) (p : Fin 3 → ℝ) : ℝ :=\n  h (φ (p 0) + φ (p 1) + φ (p 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(b_j)_{j=1}^3$, use the unitary change-of-coordinates matrix $T$ with row $j$, column $i$ entry $T_{ji}=\\langle b_j\\mid a_i\\rangle$. Then $c=\\max_{i,j}|T_{ji}|$",
+      "id": "exact-overlap",
+      "lean_fragment": "(∀ i j, ‖T i j‖ ≤ c) ∧ (∃ i j, ‖T i j‖ = c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the density matrix $\\rho$ in the first measurement basis $(a_i)_{i=1}^3$. It is positive semidefinite and satisfies $\\operatorname{Tr}(\\rho)=1$, so the state may be pure or mixed.",
+      "id": "state",
+      "lean_fragment": "∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p_i=\\rho_{ii}$ and $q_j=(T\\rho T^\\dagger)_{jj}$, with the diagonal entries read as real numbers.",
+      "id": "first-distribution",
+      "lean_fragment": "def qutritProbA (ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=\n  fun i => (ρ i i).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(b_j)_{j=1}^3$, use the unitary change-of-coordinates matrix $T$ with row $j$, column $i$ entry $T_{ji}=\\langle b_j\\mid a_i\\rangle$. Then $c=\\max_{i,j}|T_{ji}|$, $p_i=\\rho_{ii}$ and $q_j=(T\\rho T^\\dagger)_{jj}$, with the diagonal entries read as real numbers.",
+      "id": "second-distribution",
+      "lean_fragment": "noncomputable def qutritProbB (T ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=\n  fun j => ((T * ρ * Tᴴ) j j).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\gamma=\\arccos c$ and $m(\\theta)=\\lfloor 1/\\cos^2\\theta\\rfloor$, Equations Nineteen and Twenty-Two give the two angle functions and their joint bound:\n$$\n\\begin{aligned}\nD_X(\\theta) &= h_X\\!\\left(m(\\theta)\\phi_X(\\cos^2\\theta)+\\phi_X\\bigl(1-m(\\theta)\\cos^2\\theta\\bigr)\\right),\\\\",
+      "id": "angle-function",
+      "lean_fragment": "noncomputable def qutritEntropyD (h φ : ℝ → ℝ) (θ : ℝ) : ℝ :=\n  let m : ℝ := ⌊1 / Real.cos θ ^ 2⌋\n  h (m * φ (Real.cos θ ^ 2) + φ (1 - m * Real.cos θ ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\gamma=\\arccos c$ and $m(\\theta)=\\lfloor 1/\\cos^2\\theta\\rfloor$, Equations Nineteen and Twenty-Two give the two angle functions and their joint bound:\n$$\n\\begin{aligned}\nD_X(\\theta) &= h_X\\!\\left(m(\\theta)\\phi_X(\\cos^2\\theta)+\\phi_X\\bigl(1-m(\\theta)\\cos^2\\theta\\bigr)\\right),\\\\\nB_{A,B}(c) &= \\min_{0\\le\\theta\\le\\gamma}\\left(D_A(\\theta)+D_B(\\gamma-\\theta)\\right).\n\\end{aligned}\n$$",
+      "id": "angle-minimum",
+      "lean_fragment": "noncomputable def qutritOverlapBound (hA φA hB φB : ℝ → ℝ) (c : ℝ) : ℝ :=\n  sInf ((fun θ => qutritEntropyD hA φA θ + qutritEntropyD hB φB (Real.arccos c - θ)) ''\n    Set.Icc 0 (Real.arccos c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of admissible generalized entropies $H_A,H_B$ and every overlap $c$ with $1/\\sqrt{2}<c\\le 1$, do there exist two nondegenerate projective measurements on $\\mathbb C^3$ with overlap exactly $c$ and a common density matrix $\\rho$ whose outcome distributions $p,q$ satisfy $H_A(p)+H_B(q)=B_{A,B}(c)$? Here $B_{A,B}(c)$ is the lower bound of Equation Twenty-Two for the chosen entropy pair.",
+      "id": "attainment",
+      "lean_fragment": "      ∃ T ∈ Matrix.unitaryGroup (Fin 3) ℂ,\n        (∀ i j, ‖T i j‖ ≤ c) ∧ (∃ i j, ‖T i j‖ = c) ∧\n        ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧\n          qutritEntropy hA φA (qutritProbA ρ) + qutritEntropy hB φB (qutritProbB T ρ) =\n            qutritOverlapBound hA φA hB φB c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a4d8a75a7fd9bd3e200955c251b2a390514f522b",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a measurement pair and a common state attaining the lower bound of Equation Twenty-Two at each permitted overlap. The fixed counterexample chooses order-two Tsallis entropy on both sides and overlap three quarters, which settles the universal question by disproof.",
+      "credit": "S. Zozor, G. M. Bosyk, and M. Portesi posed the extension after Corollary Two and restated it at the end of Appendix B. They established sharpness in dimension two and in dimensions four and higher in the stated overlap range. Trureturing supplied the formal disproof via the order-two Tsallis specialization.",
+      "motivation": "This question asks whether the largest overlap between two measurement bases gives a sharp uncertainty bound in three dimensions for every admissible entropy pair.",
+      "statement": "For every pair of admissible generalized entropies $H_A,H_B$ and every overlap $c$ with $1/\\sqrt{2}<c\\le 1$, do there exist two nondegenerate projective measurements on $\\mathbb C^3$ with overlap exactly $c$ and a common density matrix $\\rho$ whose outcome distributions $p,q$ satisfy $H_A(p)+H_B(q)=B_{A,B}(c)$? Here $B_{A,B}(c)$ is the lower bound of Equation Twenty-Two for the chosen entropy pair.",
+      "title": "Zozor–Bosyk–Portesi’s qutrit conjecture extending Corollary Two for generalized entropy pairs"
+    },
+    "zh": {
+      "contribution": "目标询问，在每个允许的重叠处是否都有一对测量和一个共同的密度矩阵达到式二十二的下界。固定反例对两侧都取二阶 Tsallis 熵，并把重叠取为四分之三，由此否证全称猜想。",
+      "credit": "S. Zozor、G. M. Bosyk 与 M. Portesi 在推论二之后提出三维推广，并在附录 B 末尾重申。他们已证明指定重叠范围内的二维及四维以上情形。Trureturing 通过二阶 Tsallis 熵特例给出形式化否证。",
+      "motivation": "原问题询问，仅由两组测量基之间的最大重叠给出的不确定性下界，在三维中是否对每一对允许的广义熵都能达到。",
+      "statement": "对任意一对允许的广义熵 $H_A,H_B$ 及任意满足 $1/\\sqrt{2}<c\\le 1$ 的重叠 $c$，是否存在 $\\mathbb C^3$ 上两种重叠恰为 $c$ 的非简并投影测量，以及供两种测量共用的密度矩阵 $\\rho$，使其结果分布 $p,q$ 满足 $H_A(p)+H_B(q)=B_{A,B}(c)$？其中 $B_{A,B}(c)$ 是式二十二对所选熵对给出的下界。",
+      "title": "Zozor、Bosyk 与 Portesi 关于广义熵对在三维中满足推论二的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155334-B412-ZozorBosykPortesiQutritTsallis2Overlap",
+  "review_scope": {
+    "boundary_cases": "The lower overlap endpoint is excluded. At unit overlap the angle interval consists of zero, the bound is zero by normalization, and the identity and a basis state attain it for every allowed entropy pair. Throughout the angle interval, the floor equals one and both inner-function arguments stay in the unit interval.",
+    "correspondence": {
+      "conclusion": "For each entropy pair and overlap in scope, the proposition asks for an exact-overlap measurement pair and a positive semidefinite trace-one state whose entropy sum equals the lower bound of Equation Twenty-Two.",
+      "correspondence": "Choose coordinates in the first measurement basis and let the second basis determine the unitary change of coordinates. The paper already supplies the lower bound, and the continuous entropy sum has a minimum on the compact exact-overlap unitary and density-matrix sets. Equality with the lower bound is equivalent to attainment.",
+      "definitions": "Equation One defines each entropy, Equations Nine through Twelve define the state and overlap minimizations, and Equations Nineteen and Twenty-Two define the angle function and bound.",
+      "hypotheses": "The target uses two independently admissible generalized entropies and real overlaps strictly above the reciprocal of the square root of two and at most one. The two measurements are nondegenerate projective measurements in dimension three and the same state is used for both.",
+      "reviewer": "site-review-sWqRh9KCLbvLjPKjsz71CjcavXW7M0ASROkTPQzxt3w",
+      "scope": "The target is the universal three-dimensional extension of Corollary Two. The order-two Tsallis choice and the overlap of three quarters describe the cited counterexample. The paper also asks for exact optimal bounds more generally.",
+      "source_statement": "The authors ask in Section Three just after Corollary Two whether its overlap-dependent optimality extends to dimension three. The final paragraph of Appendix B repeats the question."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the probabilities, entropy class and overlap bound itself. The prior disproof is a citation to the pinned Trureturing declaration. It supplies the negative answer through an admissible specialization of the target.",
+    "domains": "The target uses a finite type of cardinality three for each basis, complex matrices for the state and the unitary, and real numbers for probabilities, overlaps, angles, and entropy. Extending the inner function to the real line has no effect because its arguments are in the unit interval and the source imposes its regularity only there.",
+    "nonvacuity": "Admissible entropy pairs include the order-two Tsallis pair. Exact-overlap unitary fibers are nonempty because the continuous maximum modulus on the path-connected three-dimensional unitary group takes values one and the reciprocal of the square root of three at the identity and a normalized Fourier matrix. A rank-one basis projector is an allowed state.",
+    "preparer": "site-publication-a4d8a75a7fd9bd3e200955c251b2a390514f522b",
+    "reviewer": "site-review-sWqRh9KCLbvLjPKjsz71CjcavXW7M0ASROkTPQzxt3w",
+    "source_sha256": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7",
+    "target_digest": "54b461f9813a4f417c19b212a3be0a7633e9b57d9a7a41f711dbb113fcd16123"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. Zozor",
+      "G. M. Bosyk",
+      "M. Portesi"
+    ],
+    "locator": "arXiv version three. Section Three, pages eleven and twelve, Equations Twenty-Two and Twenty-Three and the paragraph after the proof notice for Corollary Two. Appendix B, final paragraph on page twenty-six, restates the three-dimensional extension for the admissible entropy pairs defined in Section Two, subsection One.",
+    "path": "README.md",
+    "prior_credit": "Zozor, Bosyk and Portesi establish sharpness for two levels and for four or more levels when the overlap exceeds the reciprocal of the square root of two. Trureturing refutes the three-level extension using two order-two Tsallis entropies at overlap three quarters.",
+    "revision": "a4d8a75a7fd9bd3e200955c251b2a390514f522b",
+    "sha256": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7"
+  },
+  "source_digest": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7",
+  "sources": {
+    "README.md": {
+      "sha256": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Complex\nopen scoped ComplexConjugate ComplexOrder\n\n/-- The three outcome probabilities in the first measurement basis. -/\ndef qutritProbA (ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=\n  fun i => (ρ i i).re\n\n/-- The three outcome probabilities after changing to the second measurement basis. -/\nnoncomputable def qutritProbB (T ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=\n  fun j => ((T * ρ * Tᴴ) j j).re\n\n/-- The admissibility conditions from the paper's definition of generalized entropy. -/\ndef qutritAdmissibleEntropy (h φ : ℝ → ℝ) : Prop :=\n  Continuous h ∧ ContinuousOn φ (Set.Icc 0 1) ∧ φ 0 = 0 ∧ h (φ 1) = 0 ∧\n    ((StrictConcaveOn ℝ (Set.Icc 0 1) φ ∧ StrictMono h) ∨\n      (StrictConvexOn ℝ (Set.Icc 0 1) φ ∧ StrictAnti h))\n\n/-- The generalized entropy of a three-outcome probability vector. -/\ndef qutritEntropy (h φ : ℝ → ℝ) (p : Fin 3 → ℝ) : ℝ :=\n  h (φ (p 0) + φ (p 1) + φ (p 2))\n\n/-- The angle function of Equation Nineteen for a single entropy. -/\nnoncomputable def qutritEntropyD (h φ : ℝ → ℝ) (θ : ℝ) : ℝ :=\n  let m : ℝ := ⌊1 / Real.cos θ ^ 2⌋\n  h (m * φ (Real.cos θ ^ 2) + φ (1 - m * Real.cos θ ^ 2))\n\n/-- The lower bound of Equation Twenty-Two for the given pair of entropies. -/\nnoncomputable def qutritOverlapBound (hA φA hB φB : ℝ → ℝ) (c : ℝ) : ℝ :=\n  sInf ((fun θ => qutritEntropyD hA φA θ + qutritEntropyD hB φB (Real.arccos c - θ)) ''\n    Set.Icc 0 (Real.arccos c))\n\n/-- The proposed extension of Corollary Two to three dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (hA φA hB φB : ℝ → ℝ),\n    qutritAdmissibleEntropy hA φA → qutritAdmissibleEntropy hB φB →\n    ∀ c : ℝ, 1 / Real.sqrt 2 < c → c ≤ 1 →\n      ∃ T ∈ Matrix.unitaryGroup (Fin 3) ℂ,\n        (∀ i j, ‖T i j‖ ≤ c) ∧ (∃ i j, ‖T i j‖ = c) ∧\n        ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧\n          qutritEntropy hA φA (qutritProbA ρ) + qutritEntropy hB φB (qutritProbB T ρ) =\n            qutritOverlapBound hA φA hB φB c\n",
+    "state": "preparing",
+    "target_digest": "54b461f9813a4f417c19b212a3be0a7633e9b57d9a7a41f711dbb113fcd16123"
+  },
+  "target_id": "proposition"
+}

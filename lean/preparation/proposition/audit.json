@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower threshold is excluded. A single common basis and a basis state attain the bound at unit overlap.",
+      "clause": "entropy-pair-and-overlap",
+      "conclusion": "Each admissible pair and permitted overlap requires an attaining three-dimensional measurement pair.",
+      "definitions": "The admissibility predicate is applied separately to the functions assigned to each measurement.",
+      "dependencies": "The proposition binds all four functions, the real overlap and the unitary over three complex coordinates.",
+      "hypotheses": "The overlap is real, strictly above the reciprocal of the square root of two, and at most one.",
+      "nonvacuity": "The quadratic inner function and decreasing affine outer function satisfy each admissibility premise.",
+      "quantifiers": "The two entropy pairs and the overlap are universally quantified before the measurement and state witnesses.",
+      "scope_and_credit": "Zozor, Bosyk and Portesi ask for the generalized Corollary Two extension on page twelve and in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed unit interval includes both arguments of the normalizations and permits probability vectors on the boundary.",
+      "clause": "entropy-class",
+      "conclusion": "The Lean predicate describes the continuous normalized function pairs allowed by Equation One and its following conditions.",
+      "definitions": "Continuity is imposed on the unit interval for the inner function and on the whole real line for the outer function.",
+      "dependencies": "Mathlib supplies strict convexity and concavity on a set, strict monotonicity and continuity.",
+      "hypotheses": "The source pairs strict concavity with strict increase and strict convexity with strict decrease, and specifies both normalizations.",
+      "nonvacuity": "Squaring and one minus the identity are continuous, satisfy the convex and decreasing branch, and meet both normalizations.",
+      "quantifiers": "Each side may independently use either admissibility branch and its own two entropy functions.",
+      "scope_and_credit": "Section Two subsection One defines the class. Trureturing chose the quadratic pair for the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero probability contributes zero. The outer normalization makes the entropy of a point mass zero.",
+      "clause": "entropy-on-three-outcomes",
+      "conclusion": "The resulting value equals the entropy of the corresponding three-outcome law in Equation One.",
+      "definitions": "The indices zero, one and two enumerate the three source components, whose inner-function values are added before applying the outer function.",
+      "dependencies": "The finite sum is expressed by ordinary addition over the three explicit indices.",
+      "hypotheses": "Both Born distributions consist of real probabilities in the closed unit interval.",
+      "nonvacuity": "Basis states give point masses and the maximally mixed state gives uniform probabilities.",
+      "quantifiers": "The entropy function is evaluated once per measurement with its own functions and three probabilities.",
+      "scope_and_credit": "The source supplies the entropy formula in Equation One and the dimension in the proposed extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has unit overlap, and all entry moduli are below one at interior overlap.",
+      "clause": "exact-overlap",
+      "conclusion": "The witness lies in the exact-overlap unitary fiber of Equation Twelve.",
+      "definitions": "The overlap is the largest modulus of a change-of-basis entry, expressed as a bound and an attained value.",
+      "dependencies": "The complex norm gives the modulus and finiteness of the index set guarantees an entry attaining the maximum.",
+      "hypotheses": "The matrix is a complex unitary and the real threshold is fixed before the witness is chosen.",
+      "nonvacuity": "Continuity along a unitary path from the Fourier matrix to the identity gives every required overlap.",
+      "quantifiers": "The bound on the entry modulus applies to all entries, and one entry must attain the bound.",
+      "scope_and_credit": "Equations Ten through Twelve define the overlap and its fiber. Appendix B describes the change of coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one and mixed states are allowed throughout the overlap interval.",
+      "clause": "state",
+      "conclusion": "Both measurements use the same state when forming the two entropy values.",
+      "definitions": "The target uses a complex three-by-three matrix that is positive semidefinite and has trace one.",
+      "dependencies": "Mathlib provides positive semidefiniteness and the matrix trace over the three-element index type.",
+      "hypotheses": "Positive semidefiniteness supplies Hermitian symmetry, so the trace is real and the complex equality represents trace one.",
+      "nonvacuity": "The orthogonal projector onto a basis vector satisfies positivity and unit trace.",
+      "quantifiers": "One density matrix is existentially chosen after fixing the entropy pair, overlap, and unitary.",
+      "scope_and_credit": "Section Two subsection Two introduces the density operators over which Equation Nine minimizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula covers zero-probability outcomes and the unit probability of a basis state.",
+      "clause": "first-distribution",
+      "conclusion": "The real-part projection returns the first measurement’s Born distribution.",
+      "definitions": "The diagonal entry of the state equals the trace against the first-basis projector.",
+      "dependencies": "The Lean definition takes a diagonal entry and applies the complex real-part map.",
+      "hypotheses": "Positive semidefiniteness and unit trace give real nonnegative diagonal entries summing to one.",
+      "nonvacuity": "The projection onto a first-basis vector gives a point-mass first distribution.",
+      "quantifiers": "Each probability is indexed by a first-basis vector for the same state used in the target.",
+      "scope_and_credit": "The Born rule on page five and the rank-one projectors following Equation Ten supply this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unitary conjugation preserves positivity and trace also at unit overlap, where the identity gives both distributions equal.",
+      "clause": "second-distribution",
+      "conclusion": "The real diagonal of the conjugated state is the second Born distribution in Appendix B coordinates.",
+      "definitions": "The second-basis index labels the row. The coordinate matrix and its adjoint conjugate the density operator.",
+      "dependencies": "Complex matrix multiplication and conjugate transpose perform the change of coordinates used in the source.",
+      "hypotheses": "The row convention transposes the array indexed in Equation Ten, preserving unitarity and the maximum entry modulus.",
+      "nonvacuity": "A projector onto a second-basis vector yields a second probability equal to one at that outcome.",
+      "quantifiers": "Every second-basis component is taken from the same state used to compute the first distribution.",
+      "scope_and_credit": "Page five gives the Born law and Appendix B explains how the unitary acts on state columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cosine squared is above one half and at most one on the relevant interval, so the floor equals one.",
+      "clause": "angle-function",
+      "conclusion": "The Lean body applies the outer function to the same two terms, with the integer floor coerced to the reals.",
+      "definitions": "Equation Nineteen uses the reciprocal cosine-squared floor, its multiple of the first inner term, and the inner term for the residual mass.",
+      "dependencies": "Mathlib supplies the real cosine and integer floor, and the entropy functions are passed directly.",
+      "hypotheses": "Both evaluated angles lie between zero and the inverse cosine of the permitted overlap.",
+      "nonvacuity": "Zero is an allowed angle, and the residual mass stays inside the unit interval.",
+      "quantifiers": "The angle function is evaluated separately for each entropy at its corresponding angle in the joint objective.",
+      "scope_and_credit": "Equation Nineteen defines the general formula. The archived disproof evaluates its quadratic specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At unit overlap both angles are zero and normalization gives a zero objective.",
+      "clause": "angle-minimum",
+      "conclusion": "Continuity and compactness give an attained minimum, so the real infimum in Lean equals the source minimum.",
+      "definitions": "The image of the interval under the sum of angle functions is the set of values minimized by Equation Twenty-Two.",
+      "dependencies": "The target uses Mathlib real infimum, a set image, and the closed interval ending at the inverse cosine.",
+      "hypotheses": "The overlap restriction keeps cosine squared in the range where the floor equals one for both summands.",
+      "nonvacuity": "The inverse cosine is nonnegative on the overlap domain, giving a nonempty compact interval.",
+      "quantifiers": "For each overlap and entropy pair, one angle varies over a closed interval and determines the other angle by subtraction.",
+      "scope_and_credit": "Equation Twenty-Two gives the lower bound and Equation Twenty-Three identifies it with the optimum in the proved dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At unit overlap a common eigenbasis and a basis state realize equality. The strict lower threshold follows from Corollary Two.",
+      "clause": "attainment",
+      "conclusion": "The source proves the lower bound universally on the feasible domain. The continuous entropy sum attains its minimum there, so equality with the optimum is equivalent to an equality witness.",
+      "definitions": "The two Born entropies are summed and compared by equality to the bound for precisely that entropy pair and overlap.",
+      "dependencies": "The frozen target uses its own probability, entropy and bound definitions. The pinned Trureturing result supplies the disproof via specialization.",
+      "hypotheses": "The exact-overlap unitary fiber and the trace-one positive semidefinite state set are compact in finite dimension.",
+      "nonvacuity": "The unitary fiber and state domain are nonempty for every allowed overlap, so equality asks for an actual minimizing pair and state.",
+      "quantifiers": "The measurement pair and state may depend on both the two entropy choices and the exact overlap.",
+      "scope_and_credit": "The equality expresses the question after Corollary Two and its Appendix B restatement. A single admissible pair at overlap three quarters refutes it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01fee550a46c66d82d3127a68773e7eede933d98617ed72bc078ee08f6f9ee07",
+  "repository": "lean4human/L4H-20261209-155334-B412-ZozorBosykPortesiQutritTsallis2Overlap",
+  "reviewer_operation": "site-review-sWqRh9KCLbvLjPKjsz71CjcavXW7M0ASROkTPQzxt3w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review compared the paragraph after Corollary Two and the final paragraph of Appendix B with both frozen readings and the complete target. The clauses cover the two independent admissible entropy pairs, real overlap range, exact-overlap unitary, common density operator, both Born distributions, generalized entropy, angle formula and sharpness equality. The article’s bound and compactness of the nonempty minimization domain justify expressing equality of optimal values by an attaining witness. The quadratic entropy pair cited in the manuscript supplies an admissible specialization for the disproof.",
+  "source_digest": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7",
+  "target_id": "proposition"
+}
