@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For every real overlap $c$ with $1/\\sqrt{2}<c\\le 1$, do there exist a pair of nondegenerate projective measurements on $\\mathbb C^3$ with overlap exactly $c$ and a density matrix $\\rho$ whose outcome distributions $p$ and $q$ satisfy $S_2(p)+S_2(q)=B(c)$? Here $B(c)$ is the lower bound of Eq. (22) for the pair of order-two Tsallis entropies.",
-          "title": "Zozor–Bosyk–Portesi’s qutrit overlap-bound conjecture for Tsallis-2 entropy",
-          "value": "Attainment determines whether Eq. (22) gives the sharp entropy-sum lower bound at a prescribed overlap for two qutrit measurements. The order-two Tsallis case tests the proposed extension in the dimension missing from Corollary 2."
+          "statement": "For every pair of admissible generalized entropies $H_A,H_B$ and every overlap $c$ with $1/\\sqrt{2}<c\\le 1$, do there exist two nondegenerate projective measurements on $\\mathbb C^3$ with overlap exactly $c$ and a common density matrix $\\rho$ whose outcome distributions $p,q$ satisfy $H_A(p)+H_B(q)=B_{A,B}(c)$? Here $B_{A,B}(c)$ is the lower bound of Equation Twenty-Two for the chosen entropy pair.",
+          "title": "Zozor–Bosyk–Portesi’s qutrit conjecture extending Corollary Two for generalized entropy pairs",
+          "value": "The conjecture asks whether a bound based solely on the overlap is sharp for every admissible entropy pair in dimension three. A counterexample for one admissible pair resolves that universal question."
         },
         "zh": {
-          "statement": "对每个满足 $1/\\sqrt{2}<c\\le 1$ 的实数 $c$，是否存在 $\\mathbb C^3$ 上一对重叠恰为 $c$ 的非简并投影测量，以及一个密度矩阵 $\\rho$，使两种测量的结果分布 $p$ 与 $q$ 满足 $S_2(p)+S_2(q)=B(c)$？这里的 $B(c)$ 是原文式 (22) 在两侧均取二阶 Tsallis 熵时给出的下界。",
-          "title": "Zozor–Bosyk–Portesi 的三能级重叠下界猜想（二阶 Tsallis 熵）",
-          "value": "取等与否决定式 (22) 是否给出两种三能级测量在指定重叠下的最优熵和下界。二阶 Tsallis 熵提供了检验推论 2 能否推广到三维的一个具体情形。"
+          "statement": "对任意一对允许的广义熵 $H_A,H_B$ 及任意满足 $1/\\sqrt{2}<c\\le 1$ 的重叠 $c$，是否存在 $\\mathbb C^3$ 上两种重叠恰为 $c$ 的非简并投影测量，以及供两种测量共用的密度矩阵 $\\rho$，使其结果分布 $p,q$ 满足 $H_A(p)+H_B(q)=B_{A,B}(c)$？其中 $B_{A,B}(c)$ 是式二十二对所选熵对给出的下界。",
+          "title": "Zozor、Bosyk 与 Portesi 关于广义熵对在三维中满足推论二的猜想",
+          "value": "该猜想询问只依赖重叠的下界，是否对三维中的任意允许熵对都能取等。一对允许熵的反例即可否证这个全称猜想。"
         }
       },
       "source": {
@@ -30,14 +30,14 @@
           "G. M. Bosyk",
           "M. Portesi"
         ],
-        "locator": "arXiv:1311.5602v3, §3, printed and PDF pp. 11–12, Eqs. (22)–(23) and the paragraph on p. 12 beginning “We suspect that this corollary is also valid when N = 3”. Here both entropies are Tsallis of order two, as in §2.1, Eq. (4). Restated at the end of Appendix B, p. 26.",
+        "locator": "arXiv version three. Section Three, pages eleven and twelve, Equations Twenty-Two and Twenty-Three and the paragraph after the proof notice for Corollary Two. Appendix B, final paragraph on page twenty-six, restates the three-dimensional extension for the admissible entropy pairs defined in Section Two, subsection One.",
         "path": "README.md",
-        "prior_credit": "Zozor, Bosyk and Portesi prove c-optimality of Eq. (22) at c > 1/√2 for N = 2 and N ≥ 4 in Corollary 2 and ask whether it extends to N = 3. The fixed TrureTuring declaration refutes attainment at c = 3/4 for the pair of order-two Tsallis entropies, which rules out the proposed extension for all admissible entropy pairs.",
-        "revision": "bf94a7eaad6f8dcc43997736322258ec0be4c36c",
-        "sha256": "32f64cca69b5129051538141c36b3f38a7f2b6808d3e519478e91ff50b73a8b0"
+        "prior_credit": "Zozor, Bosyk and Portesi establish sharpness for two levels and for four or more levels when the overlap exceeds the reciprocal of the square root of two. Trureturing refutes the three-level extension using two order-two Tsallis entropies at overlap three quarters.",
+        "revision": "a4d8a75a7fd9bd3e200955c251b2a390514f522b",
+        "sha256": "c739e8d51f3dd4d7875f730721621dd58c3936c05058ee492b8624a35b8a71d7"
       },
       "state": "preparing",
-      "target_digest": "0b606f0be188d2793d3bc19096bda0ed7bac2ffb4ef6c81c10ac893f6c1e7891"
+      "target_digest": "54b461f9813a4f417c19b212a3be0a7633e9b57d9a7a41f711dbb113fcd16123"
     }
   }
 }
