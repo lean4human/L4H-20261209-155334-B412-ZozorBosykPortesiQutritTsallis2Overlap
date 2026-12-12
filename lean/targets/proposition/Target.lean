@@ -11,25 +11,33 @@ def qutritProbA (ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=
 noncomputable def qutritProbB (T ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → ℝ :=
   fun j => ((T * ρ * Tᴴ) j j).re
 
-/-- Tsallis entropy of order two on three outcomes (Eq. (4)). -/
-noncomputable def qutritTsallisTwo (p : Fin 3 → ℝ) : ℝ :=
-  1 - (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2)
+/-- The admissibility conditions from the paper's definition of generalized entropy. -/
+def qutritAdmissibleEntropy (h φ : ℝ → ℝ) : Prop :=
+  Continuous h ∧ ContinuousOn φ (Set.Icc 0 1) ∧ φ 0 = 0 ∧ h (φ 1) = 0 ∧
+    ((StrictConcaveOn ℝ (Set.Icc 0 1) φ ∧ StrictMono h) ∨
+      (StrictConvexOn ℝ (Set.Icc 0 1) φ ∧ StrictAnti h))
 
-/-- The Tsallis-2 specialization of D from Eq. (19). -/
-noncomputable def qutritTsallisTwoD (θ : ℝ) : ℝ :=
+/-- The generalized entropy of a three-outcome probability vector. -/
+def qutritEntropy (h φ : ℝ → ℝ) (p : Fin 3 → ℝ) : ℝ :=
+  h (φ (p 0) + φ (p 1) + φ (p 2))
+
+/-- The angle function of Equation Nineteen for a single entropy. -/
+noncomputable def qutritEntropyD (h φ : ℝ → ℝ) (θ : ℝ) : ℝ :=
   let m : ℝ := ⌊1 / Real.cos θ ^ 2⌋
-  1 - (m * (Real.cos θ ^ 2) ^ 2 + (1 - m * Real.cos θ ^ 2) ^ 2)
+  h (m * φ (Real.cos θ ^ 2) + φ (1 - m * Real.cos θ ^ 2))
 
-/-- The common lower bound from Eq. (22) for the Tsallis-2 pair. -/
-noncomputable def qutritTsallisTwoOverlapBound (c : ℝ) : ℝ :=
-  sInf ((fun θ => qutritTsallisTwoD θ + qutritTsallisTwoD (Real.arccos c - θ)) ''
+/-- The lower bound of Equation Twenty-Two for the given pair of entropies. -/
+noncomputable def qutritOverlapBound (hA φA hB φB : ℝ → ℝ) (c : ℝ) : ℝ :=
+  sInf ((fun θ => qutritEntropyD hA φA θ + qutritEntropyD hB φB (Real.arccos c - θ)) ''
     Set.Icc 0 (Real.arccos c))
 
-/-- The proposed attainment of the overlap bound for qutrits at every allowed overlap. -/
+/-- The proposed extension of Corollary Two to three dimensions. -/
 def wishpool_target_prop : Prop :=
-  ∀ c : ℝ, 1 / Real.sqrt 2 < c → c ≤ 1 →
-    ∃ T ∈ Matrix.unitaryGroup (Fin 3) ℂ,
-      (∀ i j, ‖T i j‖ ≤ c) ∧ (∃ i j, ‖T i j‖ = c) ∧
-      ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧
-        qutritTsallisTwo (qutritProbA ρ) + qutritTsallisTwo (qutritProbB T ρ) =
-          qutritTsallisTwoOverlapBound c
+  ∀ (hA φA hB φB : ℝ → ℝ),
+    qutritAdmissibleEntropy hA φA → qutritAdmissibleEntropy hB φB →
+    ∀ c : ℝ, 1 / Real.sqrt 2 < c → c ≤ 1 →
+      ∃ T ∈ Matrix.unitaryGroup (Fin 3) ℂ,
+        (∀ i j, ‖T i j‖ ≤ c) ∧ (∃ i j, ‖T i j‖ = c) ∧
+        ∃ ρ : Matrix (Fin 3) (Fin 3) ℂ, ρ.PosSemidef ∧ ρ.trace = 1 ∧
+          qutritEntropy hA φA (qutritProbA ρ) + qutritEntropy hB φB (qutritProbB T ρ) =
+            qutritOverlapBound hA φA hB φB c
